@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#270009"><title>Софа, с 18-летием! ♡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4ea;background:radial-gradient(ellipse at 30% 65%,#8d193b,transparent 58%),linear-gradient(120deg,#1b030c,#410616 55%,#20010a);font:16px Arial,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:8vw;padding:4vh 5vw}
+figure{margin:0;position:relative;width:min(42vw,51vh);overflow:hidden;border-radius:27px;box-shadow:0 30px 75px #15000780,0 0 0 1px #ffcfde55}
+video{width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:#260005}
+nav{display:flex;gap:8px;position:absolute;bottom:14px;left:14px;right:14px;align-items:center}
+button{color:inherit;border:1px solid #fff4ea55;background:#270009a8;backdrop-filter:blur(16px);border-radius:50px;cursor:pointer;font:600 14px Arial;min-height:44px;padding:0 16px;transition:transform .25s,background .25s}
+button:hover{transform:translateY(-2px);background:#780827}button:disabled{opacity:.6;cursor:wait}
+#play,#close{width:44px;padding:0}#music{margin-left:auto}#bar{position:absolute;height:3px;background:#ffc6d9;bottom:0;left:0;width:0}
+article{width:min(39vw,460px)}small{font:bold 12px Arial;letter-spacing:.24em;text-transform:uppercase;color:#ffb5ce}
+h1,h2{font:normal clamp(48px,6.6vw,114px)/.98 Georgia;margin:28px 0;letter-spacing:-.055em}i{color:#ffaec9}
+p{line-height:1.55;color:#f7d8df;max-width:335px;margin:0 0 32px}
+.primary{display:flex;align-items:center;justify-content:center;gap:16px;background:#ffccdc;color:#48051b;padding:0 27px;min-height:57px;font-size:16px;border:0;box-shadow:0 8px 40px #ff629522}
+.primary:hover{background:#ffedf1}svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.5}
+dialog{background:#fff4ee;color:#4b0d1d;border:none;border-radius:28px;padding:clamp(20px,5vw,39px);width:min(94vw,490px);max-height:94dvh;box-shadow:0 30px 120px #17000588}
+dialog[open]{animation:rise .35s ease-out}dialog::backdrop{background:#19000bb8;backdrop-filter:blur(10px)}
+@keyframes rise{from{transform:translateY(35px);opacity:0}}
+#close{position:absolute;right:14px;top:14px;background:#f8dee1;font-size:24px}
+h2{font-size:clamp(35px,8vw,52px);margin:18px 0 24px}dialog small{color:#a03955}textarea{width:100%;resize:vertical;min-height:110px;padding:14px 16px;border:1px solid #e4bbc6;border-radius:16px;font:italic 20px/1.6 Georgia;color:inherit;background:#fffafb;display:block}textarea:focus{outline:2px solid #ce6082}
+footer{display:flex;justify-content:space-between;align-items:center;color:#815360;font-size:13px;margin:6px 0 16px}
+footer button{padding:0 9px;background:transparent;font:22px Georgia;color:#a0093d}
+footer button:hover{background:#f8dee1}
+dialog p,dialog a{color:#75414e;font-size:14px;margin-bottom:16px}dialog .primary{background:#8c1036;color:white;width:100%}dialog .primary:hover{background:#ac1544}
+#status{margin-top:16px;color:#8a0734}#status:empty{display:none}
+@media(max-width:740px){
+main{padding:0;flex-direction:column;gap:0;min-height:100dvh;background:#250005}figure{width:min(100vw,calc((100dvh - 92px)*.5625));border-radius:0;box-shadow:none}article{width:100%;padding:14px 18px max(16px,env(safe-area-inset-bottom))}article>:not(button){display:none}.primary{width:min(100%,440px);margin:auto}nav{bottom:8px;left:8px;right:8px}dialog{margin:auto auto 0;width:100%;border-radius:28px 28px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<figure><video id="film" aria-label="Софа, тебе сегодня 18! Танцуй до рассвета! Загадай желание! С днём рождения, Софа!" muted loop playsinline poster="cover.jpg" src="Sofa-18.mp4"></video>
+<nav><button id="play" aria-label="Смотреть">▶</button><button id="music">Включить звук</button></nav><div id="bar"></div></figure>
+<article><small>✦ &nbsp; Софе 18 &nbsp; ✦</small><h1>О чём ты<br><i>мечтаешь?</i></h1><p>Софа, представь, что можно всё. Какое желание ты загадала бы, задувая свечи?</p>
+<button class="primary" id="write" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 7 9-7"/></svg>Написать мечту</button></article></main>
+<dialog id="letter" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><small>Письмо &nbsp; ♡ &nbsp; 18</small><h2 id="heading">Моя мечта</h2>
+<form id="form" action="https://formsubmit.co/ajax/ggpc.ru@gmail.com" method="post">
+<textarea id="dream" aria-label="Моя мечта" name="message" rows="5" placeholder="Я мечтаю о том, чтобы…" maxlength="1500" required autofocus></textarea>
+<input type="hidden" name="_subject" value="Письмо с сайта • Мечта Софы"><input name="_honey" hidden>
+<footer><span><button type="button" aria-label="Сердце">♡</button><button type="button" aria-label="Звезда">✦</button><button type="button" aria-label="Луна">☾</button></span><output id="count">0 / 1500</output></footer>
+<p>Письмо уйдёт через FormSubmit на ggpc.ru@gmail.com. На сайте текст не появится.</p>
+<button id="send" class="primary">Отправить письмо &nbsp; →</button></form>
+<p role="status" id="status"></p><a id="mail" hidden>Открыть письмо в почте</a></dialog>
+<script>
+const $=id=>document.getElementById(id),v=$('film'),d=$('dream'),l=$('letter'),f=$('form'),m=$('music'),b=$('play');
+function start(){v.play().catch(()=>{b.textContent='▶'})}
+function update(){b.textContent=v.paused?'▶':'Ⅱ';b.setAttribute('aria-label',v.paused?'Смотреть':'Пауза');m.textContent=v.muted?'Включить звук':'Выключить звук'}
+v.onplay=v.onpause=v.onvolumechange=update;
+v.ontimeupdate=()=>{$('bar').style.width=(v.currentTime/15*100)+'%'};
+b.onclick=()=>v.paused?start():v.pause();m.onclick=()=>{v.muted=!v.muted;if(!v.muted)start();update()};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+let resume;
+$('write').onclick=()=>{resume=!v.paused;v.pause();l.showModal()};
+$('close').onclick=()=>l.close();l.onclose=()=>{if(resume)start()};
+d.oninput=()=>{d.setCustomValidity('');$('count').textContent=d.value.length+' / 1500';$('mail').href='mailto:ggpc.ru@gmail.com?subject=Моя%20мечта&body='+encodeURIComponent(d.value)};
+document.querySelectorAll('footer button').forEach(x=>x.onclick=()=>{if(!d.readOnly&&d.value.length<1500){d.setRangeText(x.textContent,d.selectionStart,d.selectionEnd,'end');d.oninput();d.focus()}});
+f.onsubmit=async e=>{
+e.preventDefault();if(!d.value.trim()){d.setCustomValidity('Сначала напиши свою мечту');d.reportValidity();return}
+let s=$('status'),a=$('send');a.disabled=d.readOnly=true;s.textContent='Отправляем…';$('mail').hidden=true;
+try{
+if(location.protocol==='file:')throw Error();
+const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+const j=await r.json();if(!r.ok||String(j.success)!=='true'||/activat|confirm/i.test(j.message||''))throw Error();
+f.hidden=true;$('heading').textContent='Пусть сбудется!';s.textContent='Сервис принял твоё письмо для отправки ♡';d.value='';
+}catch{s.textContent='Отправка не подтверждена. Текст сохранён в форме. Можно отправить его через почту.';$('mail').hidden=false}
+finally{a.disabled=d.readOnly=false}
+};
+</script></body></html>
