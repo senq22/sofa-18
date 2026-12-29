@@ -48,7 +48,7 @@ $('exit').onclick=async()=>{$('list').replaceChildren();$('box').hidden=true;try
 if(hash.has('error'))note('Ссылка больше не действует. Запроси новую ссылку по почте.');
 if(token){
  $('address').hidden=$('email').disabled=$('recover').hidden=true;
- $('title').textContent='Новый пароль';$('label').textContent='Придумай пароль от 12 символов';
+ $('title').textContent='Новый пароль';$('label').textContent='Придумай пароль от 7 символов';
  $('pass').autocomplete='new-password';$('enter').textContent='Сохранить и войти';
 }
 $('recover').onclick=async()=>{
@@ -65,3 +65,4 @@ $('login').onsubmit=async e=>{
  $('pass').value='';$('gate').hidden=true;$('box').hidden=false;await load()
  }catch{note(token?'Не удалось задать пароль. Проверь ссылку и попробуй другой пароль.':'Проверь почту и пароль.')}finally{$('enter').disabled=false}
 };
+
