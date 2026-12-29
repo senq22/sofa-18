@@ -35,6 +35,20 @@ main{padding:0;flex-direction:column;gap:0;min-height:100dvh;background:#250005}
 @keyframes pop{0%{scale:.45;opacity:0}65%{scale:1.08}100%{scale:1}}
 @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.5)}20%,70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-205px) rotate(var(--turn))}}
 dialog.done{text-align:center}dialog.done #status{margin:8px auto 16px}
+
+dialog{color-scheme:dark;isolation:isolate;color:#fff4f3;background:linear-gradient(145deg,#ffffff22,transparent 36%,#ed78ad19 76%,#fff2),#400f27a6;border:1px solid #fff7;box-shadow:inset 1px 2px 2px #fff5,inset -2px -2px 5px #ffb6cb38,0 30px 90px #13000d91;backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%)}
+dialog::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 2% 0%,#ffe4f35c,transparent 42%),radial-gradient(ellipse at 95% 100%,#ff87a43b,transparent 46%)}
+dialog::backdrop{background:#16010f54;backdrop-filter:blur(4px)}
+dialog small,footer,footer button,#status{color:#ffdeeb}
+#close,footer button{color:white;border:1px solid #fff4;background:#ffffff14;box-shadow:inset 0 1px 1px #fff3}
+#close:hover,footer button:hover{background:#ffffff30}
+textarea{background:#1b001b47;border:1px solid #fffcfc52;box-shadow:inset 0 3px 14px #23011432,0 1px #fff2;caret-color:#ffcde2}
+textarea::placeholder{color:#ffdae7bb}textarea:focus{outline:2px solid #ffd1e1}
+dialog .primary{background:linear-gradient(170deg,#ffdfed,#ffaacc);box-shadow:inset 0 2px 2px #fffb,0 6px 25px #5a012744;color:#520b29}
+dialog .primary:hover{background:#ffe5ef}
+#party{background:radial-gradient(ellipse,#ffb9cf38,transparent 70%)}
+@media(max-width:740px){dialog{width:calc(100% - 22px);margin:auto auto max(12px,env(safe-area-inset-bottom));border-radius:29px}}
+@supports not (backdrop-filter:blur(1px)){dialog{background-color:#59132d}}
 </style></head>
 <body><main>
 <figure><video id="film" aria-label="Софа, тебе сегодня 18! Танцуй до рассвета! Загадай желание! С днём рождения, Софа!" muted loop playsinline poster="cover.jpg" src="Sofa-18.mp4"></video>
@@ -42,13 +56,13 @@ dialog.done{text-align:center}dialog.done #status{margin:8px auto 16px}
 <article><small>✦ &nbsp; Софе 18 &nbsp; ✦</small><h1>О чём ты<br><i>мечтаешь?</i></h1><p>Софа, представь, что можно всё. Какое желание ты загадала бы, задувая свечи?</p>
 <button class="primary" id="write" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 7 9-7"/></svg>Написать мечту</button></article></main>
 <dialog id="letter" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><small>Письмо &nbsp; ♡ &nbsp; 18</small><h2 id="heading">Моя мечта</h2>
-<form id="form" action="https://formsubmit.co/ajax/ggpc.ru@gmail.com" method="post">
+<form id="form" action="https://vwvymxufnuxcpxnwqprr.supabase.co/rest/v1/dreams" method="post">
 <textarea id="dream" aria-label="Моя мечта" name="message" rows="5" placeholder="Я мечтаю о том, чтобы…" maxlength="1500" required autofocus></textarea>
 <input type="hidden" name="_subject" value="Письмо с сайта • Мечта Софы"><input name="_honey" hidden>
 <footer><span><button type="button" aria-label="Сердце">♡</button><button type="button" aria-label="Звезда">✦</button><button type="button" aria-label="Луна">☾</button></span><output id="count">0 / 1500</output></footer>
 <button id="send" class="primary">Отправить письмо &nbsp; →</button></form>
 <div id="party" aria-hidden="true" hidden><span>💕 🎂 💕</span></div>
-<p role="status" id="status"></p><a id="mail" hidden>Открыть письмо в почте</a></dialog>
+<p role="status" id="status"></p></dialog>
 <script>
 const $=id=>document.getElementById(id),v=$('film'),d=$('dream'),l=$('letter'),f=$('form'),m=$('music'),b=$('play');
 function start(){v.play().catch(()=>{b.textContent='▶'})}
@@ -77,17 +91,17 @@ $('write').onclick=()=>{
  resume=!v.paused;v.pause();l.showModal()
 };
 $('close').onclick=()=>l.close();l.onclose=()=>{if(resume)start()};
-d.oninput=()=>{d.setCustomValidity('');$('count').textContent=d.value.length+' / 1500';$('mail').href='mailto:ggpc.ru@gmail.com?subject=Моя%20мечта&body='+encodeURIComponent(d.value)};
+d.oninput=()=>{d.setCustomValidity('');$('count').textContent=d.value.length+' / 1500';if(!d.readOnly){$('send').textContent='Отправить письмо  →';$('status').textContent=''}};
 document.querySelectorAll('footer button').forEach(x=>x.onclick=()=>{if(!d.readOnly&&d.value.length<1500){d.setRangeText(x.textContent,d.selectionStart,d.selectionEnd,'end');d.oninput();d.focus()}});
 f.onsubmit=async e=>{
 e.preventDefault();if(!d.value.trim()){d.setCustomValidity('Сначала напиши свою мечту');d.reportValidity();return}
-let s=$('status'),a=$('send');a.disabled=d.readOnly=true;s.textContent='Отправляем…';$('mail').hidden=true;
+let s=$('status'),a=$('send');a.disabled=d.readOnly=true;s.textContent='Отправляем…';
 try{
 if(location.protocol==='file:')throw Error();
-const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
-const j=await r.json();if(!r.ok||String(j.success)!=='true'||/activat|confirm/i.test(j.message||''))throw Error();
-f.hidden=true;$('heading').textContent='Пусть сбудется!';s.textContent='Письмо принято к отправке ♡';d.value='';d.oninput();
-}catch{s.textContent='Отправка не подтверждена. Текст сохранён в форме. Можно отправить его через почту.';$('mail').hidden=false}
+const r=await fetch(f.action,{method:'POST',headers:{apikey:'sb_publishable_z3V5Fz5tgG6n9DhjHo9g6A_bH_hV0Vz','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({message:d.value.trim()}),signal:AbortSignal.timeout(25000)});
+if(r.status!==201)throw Error();
+f.hidden=true;$('heading').textContent='Пусть сбудется!';s.textContent='Твоя мечта сохранена ♡';d.value='';d.oninput();
+}catch{s.textContent='Не удалось подтвердить сохранение.';a.textContent='Повторить  ↻'}
 finally{a.disabled=d.readOnly=false}
 if(f.hidden){if(!l.open){resume=!v.paused;v.pause();l.showModal()}celebrate()}
 };

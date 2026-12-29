@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://vwvymxufnuxcpxnwqprr.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Письма • Софа</title><style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 12% 14%,#862743,transparent 58%),linear-gradient(130deg,#24000c,#430c26);background-attachment:fixed;color:#fff4ea;min-height:100vh;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,760px);margin:auto;padding:9vh 0}section,article{background:linear-gradient(145deg,#fff2,#fff1);border:1px solid #fff4;border-radius:26px;padding:clamp(18px,4vw,36px);box-shadow:inset 0 1px 2px #fff3,0 25px 70px #24001033;margin-bottom:20px}
+section{max-width:440px;margin:auto}h1{font:italic 48px/1 Georgia;letter-spacing:-.04em;margin:20px 0 26px}
+small{letter-spacing:.16em;color:#ffcade;font-weight:600}label{display:block;font-size:14px}input,button{color:inherit;border:1px solid #fff4;background:#18000c55;font:inherit;border-radius:14px;padding:12px 16px}
+input{display:block;width:100%;margin:6px 0 18px}button{cursor:pointer;background:#ffffff0d;font-size:14px}button:hover{background:#fff3}button:disabled{opacity:.6}
+form button[type=submit]{width:100%;background:#ffcadc;color:#4b0d1d;font-weight:bold;border-radius:50px;padding:16px}
+#recover{border:0;width:100%;margin-top:10px}header,footer{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+time,#info{font-size:14px;color:#ffdfec}#info{text-align:center}article p{white-space:pre-wrap;overflow-wrap:anywhere;font:22px/1.5 Georgia}
+summary{cursor:pointer;overflow-wrap:anywhere}summary::marker{color:#ffb5ce}summary span{display:block;margin:10px 0;font:italic 23px Georgia}
+article.unread{border-color:#ffb2cd}strong{font-size:13px;color:#ffd2e2}#more{width:100%}
+</style></head>
+<body><main>
+<section id="gate"><small>СОФА &nbsp; ♡ &nbsp; 18</small><h1 id="title">Мои письма</h1>
+<form id="login"><label id="address">Почта владельца<input type="email" autocomplete="username" id="email" required></label>
+<label><span id="label">Пароль</span><input id="pass" autocomplete="current-password" type="password" minlength="12" required></label>
+<button type="submit" id="enter">Войти</button><button type="button" id="recover">Получить ссылку для смены пароля</button></form></section>
+<div id="box" hidden><header><small>СОФА &nbsp; ♡ &nbsp; 18</small><div><button id="refresh">Обновить</button> <button id="exit">Выйти</button></div></header>
+<h1>Мечты</h1><p id="total"></p><div id="list"></div><button id="more" hidden>Показать ещё</button></div>
+<p role="status" id="info"></p>
+</main><script src="admin.js"></script></body></html>
