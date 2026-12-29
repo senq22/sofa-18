@@ -29,6 +29,12 @@ dialog p,dialog a{color:#75414e;font-size:14px;margin-bottom:16px}dialog .primar
 @media(max-width:740px){
 main{padding:0;flex-direction:column;gap:0;min-height:100dvh;background:#250005}figure{width:min(100vw,calc((100dvh - 92px)*.5625));border-radius:0;box-shadow:none}article{width:100%;padding:14px 18px max(16px,env(safe-area-inset-bottom))}article>:not(button){display:none}.primary{width:min(100%,440px);margin:auto}nav{bottom:8px;left:8px;right:8px}dialog{margin:auto auto 0;width:100%;border-radius:28px 28px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#party{position:relative;height:154px;overflow:hidden;text-align:center;line-height:154px;font-size:58px;isolation:isolate;background:radial-gradient(ellipse,#ffdae6,transparent 72%)}
+#party span{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;filter:drop-shadow(0 6px 6px #9f17482b);animation:pop .65s ease-out}
+#party b{position:absolute;bottom:-45px;line-height:1.25;z-index:-1;animation:floatUp 2.8s ease-out both}
+@keyframes pop{0%{scale:.45;opacity:0}65%{scale:1.08}100%{scale:1}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.5)}20%,70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-205px) rotate(var(--turn))}}
+dialog.done{text-align:center}dialog.done #status{margin:8px auto 16px}
 </style></head>
 <body><main>
 <figure><video id="film" aria-label="Софа, тебе сегодня 18! Танцуй до рассвета! Загадай желание! С днём рождения, Софа!" muted loop playsinline poster="cover.jpg" src="Sofa-18.mp4"></video>
@@ -40,8 +46,8 @@ main{padding:0;flex-direction:column;gap:0;min-height:100dvh;background:#250005}
 <textarea id="dream" aria-label="Моя мечта" name="message" rows="5" placeholder="Я мечтаю о том, чтобы…" maxlength="1500" required autofocus></textarea>
 <input type="hidden" name="_subject" value="Письмо с сайта • Мечта Софы"><input name="_honey" hidden>
 <footer><span><button type="button" aria-label="Сердце">♡</button><button type="button" aria-label="Звезда">✦</button><button type="button" aria-label="Луна">☾</button></span><output id="count">0 / 1500</output></footer>
-<p>Письмо уйдёт через FormSubmit на ggpc.ru@gmail.com. На сайте текст не появится.</p>
 <button id="send" class="primary">Отправить письмо &nbsp; →</button></form>
+<div id="party" aria-hidden="true" hidden><span>💕 🎂 💕</span></div>
 <p role="status" id="status"></p><a id="mail" hidden>Открыть письмо в почте</a></dialog>
 <script>
 const $=id=>document.getElementById(id),v=$('film'),d=$('dream'),l=$('letter'),f=$('form'),m=$('music'),b=$('play');
@@ -52,7 +58,24 @@ v.ontimeupdate=()=>{$('bar').style.width=(v.currentTime/15*100)+'%'};
 b.onclick=()=>v.paused?start():v.pause();m.onclick=()=>{v.muted=!v.muted;if(!v.muted)start();update()};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
 let resume;
-$('write').onclick=()=>{resume=!v.paused;v.pause();l.showModal()};
+function celebrate(){
+ const box=$('party');box.hidden=false;l.classList.add('done');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<32;i++){
+  const el=document.createElement('b');
+  el.textContent=['💗','🎂','💖','🍰'][i%4];
+  el.style.left=(4+Math.random()*84)+'%';
+  el.style.fontSize=(16+Math.random()*14)+'px';
+  el.style.animationDelay=(i*.09)+'s';
+  el.style.setProperty('--dx',(Math.random()*72-36)+'px');
+  el.style.setProperty('--turn',(Math.random()*70-35)+'deg');
+  el.onanimationend=()=>el.remove();box.append(el);
+ }
+}
+$('write').onclick=()=>{
+ if(f.hidden){f.hidden=false;$('party').hidden=true;l.classList.remove('done');$('party').querySelectorAll('b').forEach(el=>el.remove());$('status').textContent='';$('heading').textContent='Моя мечта';d.oninput()}
+ resume=!v.paused;v.pause();l.showModal()
+};
 $('close').onclick=()=>l.close();l.onclose=()=>{if(resume)start()};
 d.oninput=()=>{d.setCustomValidity('');$('count').textContent=d.value.length+' / 1500';$('mail').href='mailto:ggpc.ru@gmail.com?subject=Моя%20мечта&body='+encodeURIComponent(d.value)};
 document.querySelectorAll('footer button').forEach(x=>x.onclick=()=>{if(!d.readOnly&&d.value.length<1500){d.setRangeText(x.textContent,d.selectionStart,d.selectionEnd,'end');d.oninput();d.focus()}});
@@ -63,8 +86,9 @@ try{
 if(location.protocol==='file:')throw Error();
 const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
 const j=await r.json();if(!r.ok||String(j.success)!=='true'||/activat|confirm/i.test(j.message||''))throw Error();
-f.hidden=true;$('heading').textContent='Пусть сбудется!';s.textContent='Сервис принял твоё письмо для отправки ♡';d.value='';
+f.hidden=true;$('heading').textContent='Пусть сбудется!';s.textContent='Письмо принято к отправке ♡';d.value='';d.oninput();
 }catch{s.textContent='Отправка не подтверждена. Текст сохранён в форме. Можно отправить его через почту.';$('mail').hidden=false}
 finally{a.disabled=d.readOnly=false}
+if(f.hidden){if(!l.open){resume=!v.paused;v.pause();l.showModal()}celebrate()}
 };
 </script></body></html>
